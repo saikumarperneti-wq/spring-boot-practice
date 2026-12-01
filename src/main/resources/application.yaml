@@ -2,5 +2,21 @@ spring:
   application:
     name: spring-boot-practice
 
+  datasource:
+    url: jdbc:h2:file:./data/springBootDataTutorial/db
+    username: admin
+    password: password
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+
+  h2:
+    console:
+      enabled: true
+
+
 #notification:
 #  type: email
