@@ -1,6 +1,7 @@
 package com.codingshuttle.spring_boot_practice.spring_rest.practice.controller;
 
 import com.codingshuttle.spring_boot_practice.spring_rest.practice.dto.EmployeeDTO;
+import com.codingshuttle.spring_boot_practice.spring_rest.practice.exception.ResourceNotFoundException;
 import com.codingshuttle.spring_boot_practice.spring_rest.practice.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,10 +23,8 @@ public class EmployeeController {
     public ResponseEntity<EmployeeDTO> getEmployeeById(@PathVariable Long employeeId) {
         return employeeService.getEmployeeById(employeeId)
                 .map(employeeDTO -> ResponseEntity.ok(employeeDTO))
-                .orElse(ResponseEntity.notFound().build()
-        );
+                .orElseThrow(() -> new ResourceNotFoundException("Employee Not Found with Id: "+ employeeId));
     }
-
 
     @GetMapping
     public ResponseEntity<List<EmployeeDTO>> getAllEmployees() {
