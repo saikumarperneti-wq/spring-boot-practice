@@ -1,6 +1,8 @@
 package com.codingshuttle.spring_boot_practice.spring_data_jpa.repository;
 
 import com.codingshuttle.spring_boot_practice.spring_data_jpa.entity.Product;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -22,4 +24,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @Query("select p from Product p where p.title=:title and p.sku=:sku")
     List<Product> getProductsByTitleAndSku(String title, String sku);
+
+    Page<Product> findByTitle(String title, PageRequest of);
 }
