@@ -12,14 +12,14 @@ import java.time.LocalDate;
 @Data
 public class DepartmentDTO {
 
-    @NotBlank(message = "Department Title should not be blank")
-    @Size(min = 3, max =15, message = "Department Title length should be between 3 to 15")
+    @NotBlank(message = "Depart Title should not be blank")
+    @Size(min = 3, max =15, message = "Depart Title length should be between 3 to 15")
     private String title;
 
-    @AssertTrue(message = "Department must be active")
+    @AssertTrue(message = "Depart must be active")
     private boolean isActive;
 
-    @FutureOrPresent(message = "Department cannot be created with Past date")
+    @FutureOrPresent(message = "Depart cannot be created with Past date")
     private LocalDate createdAt;
 
     @DepartmentCountValidation

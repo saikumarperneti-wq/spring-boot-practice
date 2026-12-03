@@ -1,9 +1,9 @@
 package com.codingshuttle.spring_boot_practice.excercises.module2.service.impl;
 
 import com.codingshuttle.spring_boot_practice.excercises.module2.dto.DepartmentDTO;
-import com.codingshuttle.spring_boot_practice.excercises.module2.entity.Department;
+import com.codingshuttle.spring_boot_practice.excercises.module2.entity.Departments;
 import com.codingshuttle.spring_boot_practice.excercises.module2.exception.ResourceNotFoundException;
-import com.codingshuttle.spring_boot_practice.excercises.module2.repository.DepartmentRepository;
+import com.codingshuttle.spring_boot_practice.excercises.module2.repository.DepartmentsRepository;
 import com.codingshuttle.spring_boot_practice.excercises.module2.service.DepartmentService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -19,21 +19,21 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class DepartmentServiceImpl implements DepartmentService {
 
-    private final DepartmentRepository departmentRepository;
+    private final DepartmentsRepository departmentsRepository;
     private final ModelMapper modelMapper;
 
     @Override
     public DepartmentDTO getDepartmentById(Long id) {
 
-        Department department = departmentRepository.findById(id).orElseThrow(
-                () -> new ResourceNotFoundException("Department Not Found for Id: "+ id)
+        Departments department = departmentsRepository.findById(id).orElseThrow(
+                () -> new ResourceNotFoundException("Depart Not Found for Id: "+ id)
         );
         return modelMapper.map(department, DepartmentDTO.class);
     }
 
     @Override
     public List<DepartmentDTO> getAllDepartment() {
-        List<Department> departments = departmentRepository.findAll();
+        List<Departments> departments = departmentsRepository.findAll();
         return departments.stream()
                 .map( department -> modelMapper.map(department, DepartmentDTO.class))
                 .collect(Collectors.toList());
@@ -41,8 +41,8 @@ public class DepartmentServiceImpl implements DepartmentService {
 
     @Override
     public DepartmentDTO createDepartment(DepartmentDTO departmentDTO) {
-        Department department = modelMapper.map(departmentDTO, Department.class);
-        Department savedDepartment = departmentRepository.save(department);
+        Departments department = modelMapper.map(departmentDTO, Departments.class);
+        Departments savedDepartment = departmentsRepository.save(department);
         return modelMapper.map(savedDepartment, DepartmentDTO.class);
     }
 
@@ -50,15 +50,15 @@ public class DepartmentServiceImpl implements DepartmentService {
     public DepartmentDTO updateDepartment(Long id, Map<String, Object> updates) {
 
         isValidDeparment(id);
-        Department department = departmentRepository.findById(id).get();
+        Departments department = departmentsRepository.findById(id).get();
         updates.forEach((field, value) -> {
-                    Field fieldToBeUpdated = ReflectionUtils.getRequiredField(Department.class, field);
+                    Field fieldToBeUpdated = ReflectionUtils.getRequiredField(Departments.class, field);
                     fieldToBeUpdated.setAccessible(true);
                     ReflectionUtils.setField(fieldToBeUpdated, department, value);
                 }
         );
 
-        Department savedDepartment = departmentRepository.save(department);
+        Departments savedDepartment = departmentsRepository.save(department);
 
         return modelMapper.map(savedDepartment, DepartmentDTO.class);
     }
@@ -66,12 +66,12 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Override
     public Boolean deleteDepartmentById(Long id) {
         isValidDeparment(id);
-        departmentRepository.deleteById(id);
+        departmentsRepository.deleteById(id);
         return true;
     }
 
     private void isValidDeparment(Long id) {
-        boolean exists = departmentRepository.existsById(id);
+        boolean exists = departmentsRepository.existsById(id);
         if (!exists) throw new ResourceNotFoundException("Deparment Not Found for Id: "+ id);
     }
 }

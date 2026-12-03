@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = { DepartmentCountValidator.class})
 public @interface DepartmentCountValidation {
 
-    String message() default "Number of People in the Department should be a Prime Number";
+    String message() default "Number of People in the Depart should be a Prime Number";
 
     Class<?>[] groups() default { };
 

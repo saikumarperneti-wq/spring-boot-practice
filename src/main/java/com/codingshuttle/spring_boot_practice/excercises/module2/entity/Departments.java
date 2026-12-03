@@ -15,7 +15,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Department {
+public class Departments {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

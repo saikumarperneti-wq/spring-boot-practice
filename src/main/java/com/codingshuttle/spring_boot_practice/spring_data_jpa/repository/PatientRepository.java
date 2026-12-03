@@ -31,4 +31,7 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     @Transactional
     @Query("update Patient p set p.name=:name where p.id=:id")
     int updatePatientName(@Param("name") String name, @Param("id") Long id);
+
+    @Query("select p from Patient p LEFT JOIN FETCH p.appointments")
+    List<Patient> getAllPatientsInfo();
 }
