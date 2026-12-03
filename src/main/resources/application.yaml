@@ -9,12 +9,17 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: create
+    show-sql: false
     properties:
       hibernate:
-        format_sql: true
+        format_sql: false
+    defer-datasource-initialization: true
 
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
 
 #  h2:
 #    console:
