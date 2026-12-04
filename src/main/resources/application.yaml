@@ -25,6 +25,21 @@ employee-client:
 #      mode: always
 #      data-locations: classpath:data.sql
 
+logging:
+  level:
+    root: debug
+    com:
+      codingshuttle:
+        spring_boot_practice:
+          spring_prod_ready_features:
+            clients:
+              impl: trace
+
+  pattern:
+    console: "%d{yyyy-MM-dd hh:mm:ss} [%level] --- [%c] %t %m%n"
+  file:
+    name: application.log
+  config: classpath:logback-spring.xml
 #  h2:
 #    console:
 #      enabled: true

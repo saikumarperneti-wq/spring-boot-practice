@@ -39,7 +39,7 @@ public class EmployeeRestClientTest {
     void testCreateEmployee(){
         EmployeeDTO employeeDTO = EmployeeDTO.builder()
                 .name("Sachin Sharma")
-                .role("ADMIN")
+                .role("ADMINN")
                 .email("sachin@gmail.com")
                 .age(30)
                 .active(true)
