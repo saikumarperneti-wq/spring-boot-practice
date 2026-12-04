@@ -14,6 +14,10 @@ spring:
     properties:
       hibernate:
         format_sql: false
+
+employee-client:
+  base:
+    url: http://localhost:9000/
 #    defer-datasource-initialization: true
 
 #  sql:

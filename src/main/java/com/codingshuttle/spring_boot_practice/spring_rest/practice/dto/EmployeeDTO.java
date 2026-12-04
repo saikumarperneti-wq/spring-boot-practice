@@ -2,15 +2,14 @@ package com.codingshuttle.spring_boot_practice.spring_rest.practice.dto;
 
 import com.codingshuttle.spring_boot_practice.spring_rest.practice.annotations.EmployeeRoleValidation;
 import jakarta.validation.constraints.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
+@Builder
 public class EmployeeDTO {
 
     Long id;
