@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ModelConfig {
 
-    @Bean
+    //@Bean
     public ModelMapper getModelMapper() {
         return new ModelMapper();
     }
