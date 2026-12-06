@@ -40,6 +40,39 @@ logging:
   file:
     name: application.log
   config: classpath:logback-spring.xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    env:
+      show-values: always
+  info:
+    env:
+      enabled: true
+    build:
+      enabled: true
+    git:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+
+info:
+  app:
+    author: saikumar
+    version: v1.0
+    documentation: http://documentation.com
+
+springdoc:
+  api-docs:
+    enabled: true
+
+
+
 #  h2:
 #    console:
 #      enabled: true

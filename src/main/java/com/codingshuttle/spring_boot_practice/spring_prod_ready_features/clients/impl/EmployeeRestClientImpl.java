@@ -6,6 +6,7 @@ import com.codingshuttle.spring_boot_practice.spring_rest.practice.dto.EmployeeD
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
@@ -14,11 +15,16 @@ import org.springframework.web.client.RestClient;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 public class EmployeeRestClientImpl implements EmployeeRestClient {
 
     private final RestClient restClient;
     private Logger logger = LoggerFactory.getLogger(EmployeeRestClientImpl.class);
+
+    public EmployeeRestClientImpl(@Qualifier("employeeRestClient")
+                                  RestClient restClient) {
+        this.restClient = restClient;
+    }
 
     @Override
     public List<EmployeeDTO> getAllEmployees() {

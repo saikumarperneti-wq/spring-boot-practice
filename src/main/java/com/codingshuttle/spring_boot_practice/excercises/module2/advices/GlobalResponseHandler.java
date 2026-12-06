@@ -17,7 +17,23 @@ public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
     }
 
     @Override
-    public @Nullable Object beforeBodyWrite(@Nullable Object body, MethodParameter returnType, MediaType selectedContentType, Class<? extends HttpMessageConverter<?>> selectedConverterType, ServerHttpRequest request, ServerHttpResponse response) {
+    public @Nullable Object beforeBodyWrite(@Nullable Object body,
+                                            MethodParameter returnType,
+                                            MediaType selectedContentType,
+                                            Class<? extends HttpMessageConverter<?>> selectedConverterType,
+                                            ServerHttpRequest request,
+                                            ServerHttpResponse response) {
+
+        String path = request.getURI().getPath();
+
+        if (path.startsWith("/v3/api-docs")
+                || path.startsWith("/swagger-ui")
+                || path.equals("/swagger-ui.html")
+                || path.startsWith("/swagger-resources")
+                || body instanceof byte[]
+                || body instanceof org.springframework.core.io.Resource) {
+            return body;
+        }
 
         if(body instanceof ApiResponse<?>){
             return body;
