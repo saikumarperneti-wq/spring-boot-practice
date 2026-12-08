@@ -18,6 +18,11 @@ spring:
 employee-client:
   base:
     url: http://localhost:9000/
+
+currency-converter-client:
+  base:
+    url: https://api.freecurrencyapi.com
+  api-key: ${FREECURRENCY_API_KEY}
 #    defer-datasource-initialization: true
 
 #  sql:

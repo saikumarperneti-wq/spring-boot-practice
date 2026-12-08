@@ -16,8 +16,7 @@ public class RestClientConfig {
     @Value("${employee-client.base.url}")
     private String BASE_URL;
 
-    @Bean
-    @Qualifier("employeeRestClient")
+    @Bean("employeeRestClient")
     RestClient getEmployeeRestClient(){
         return RestClient.builder()
                 .baseUrl(BASE_URL)
