@@ -1,5 +1,7 @@
 package com.codingshuttle.spring_boot_practice.spring_security.config;
 
+import com.codingshuttle.spring_boot_practice.spring_security.filters.JwtAuthFilter;
+import lombok.RequiredArgsConstructor;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,10 +18,14 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class WebSecurityConfig {
+
+    private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
@@ -27,11 +33,11 @@ public class WebSecurityConfig {
         httpSecurity
                 .authorizeHttpRequests(authConfig -> authConfig
                         .requestMatchers("/posts", "/auth/**").permitAll()
-                        .requestMatchers("/posts/**").hasAnyRole("ADMIN")
                         .anyRequest().authenticated())
                 .csrf(csrfConfig -> csrfConfig.disable())
-                .sessionManagement(sessionManagementConfig -> sessionManagementConfig
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+                .sessionManagement(sessionManagementConfig ->
+                        sessionManagementConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         /*.formLogin(Customizer.withDefaults());*/
 
         return httpSecurity.build();
@@ -58,9 +64,4 @@ public class WebSecurityConfig {
 
         return new InMemoryUserDetailsManager(normalUser, adminUser);
     }*/
-
-    @Bean
-    PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
-    }
 }
