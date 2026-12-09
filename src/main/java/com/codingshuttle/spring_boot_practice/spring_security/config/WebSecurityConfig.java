@@ -1,8 +1,11 @@
 package com.codingshuttle.spring_boot_practice.spring_security.config;
 
+import net.bytebuddy.utility.nullability.MaybeNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -22,20 +25,24 @@ public class WebSecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
 
         httpSecurity
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/posts").permitAll()
+                .authorizeHttpRequests(authConfig -> authConfig
+                        .requestMatchers("/posts", "/auth/**").permitAll()
                         .requestMatchers("/posts/**").hasAnyRole("ADMIN")
-                        .anyRequest().authenticated());
-                /*.csrf(csrf -> csrf
-                        .disable())
+                        .anyRequest().authenticated())
+                .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig -> sessionManagementConfig
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))*//*
-                .formLogin(Customizer.withDefaults());*/
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        /*.formLogin(Customizer.withDefaults());*/
 
         return httpSecurity.build();
     }
 
     @Bean
+    AuthenticationManager authenticationManager(AuthenticationConfiguration config){
+        return config.getAuthenticationManager();
+    }
+
+    /*@Bean
     UserDetailsService userDetailsService(){
         UserDetails normalUser = User
                 .withUsername("sai")
@@ -50,7 +57,7 @@ public class WebSecurityConfig {
                 .build();
 
         return new InMemoryUserDetailsManager(normalUser, adminUser);
-    }
+    }*/
 
     @Bean
     PasswordEncoder passwordEncoder(){

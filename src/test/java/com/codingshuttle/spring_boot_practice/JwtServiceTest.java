@@ -15,7 +15,7 @@ public class JwtServiceTest {
     @Test
     void testGenerateToken(){
 
-        User user = new User(3L, "saikumar", "1234");
+        User user = new User(3L, "sai", "saikumar", "1234");
 
         String token = jwtService.generateToken(user);
         System.out.println(token);

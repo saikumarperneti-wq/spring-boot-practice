@@ -27,6 +27,8 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
+    private String name;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of();
@@ -34,11 +36,11 @@ public class User implements UserDetails {
 
     @Override
     public @Nullable String getPassword() {
-        return "";
+        return this.password;
     }
 
     @Override
     public String getUsername() {
-        return "";
+        return this.email;
     }
 }
