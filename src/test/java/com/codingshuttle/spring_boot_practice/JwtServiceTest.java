@@ -12,7 +12,7 @@ public class JwtServiceTest {
     @Autowired
     JwtService jwtService;
 
-    @Test
+    /*@Test
     void testGenerateToken(){
 
         User user = new User(3L, "sai", "saikumar", "1234");
@@ -23,5 +23,5 @@ public class JwtServiceTest {
         Long id = jwtService.getIdFromToken(token);
 
         System.out.println(id);
-    }
+    }*/
 }

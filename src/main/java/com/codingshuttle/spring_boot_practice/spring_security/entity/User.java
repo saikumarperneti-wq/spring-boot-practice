@@ -1,5 +1,6 @@
 package com.codingshuttle.spring_boot_practice.spring_security.entity;
 
+import com.codingshuttle.spring_boot_practice.excercises.module5.entity.Session;
 import jakarta.persistence.*;
 import lombok.*;
 import org.jspecify.annotations.Nullable;
@@ -28,6 +29,9 @@ public class User implements UserDetails {
     private String password;
 
     private String name;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private Session session;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

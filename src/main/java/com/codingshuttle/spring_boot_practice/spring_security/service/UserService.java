@@ -58,4 +58,10 @@ public class UserService implements UserDetailsService {
                 () -> new ResourceNotFoundException("User not found for id :"+ userId)
         );
     }
+
+    public String deleteUserById(Long id) {
+        User user = getUserById(id);
+        userRepository.delete(user);
+        return "User has been deleted";
+    }
 }

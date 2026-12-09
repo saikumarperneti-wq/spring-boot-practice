@@ -29,6 +29,7 @@ public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
         if (path.startsWith("/v3/api-docs")
                 || path.startsWith("/swagger-ui")
                 || path.startsWith("/auth")
+                || path.startsWith("/user")
                 || path.equals("/swagger-ui.html")
                 || path.startsWith("/swagger-resources")
                 || body instanceof byte[]

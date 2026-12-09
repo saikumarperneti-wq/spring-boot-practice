@@ -34,7 +34,7 @@ public class WebSecurityConfig {
 
         httpSecurity
                 .authorizeHttpRequests(authConfig -> authConfig
-                        .requestMatchers("/posts", "/auth/**").permitAll()
+                        .requestMatchers("/posts", "/auth/**", "/user/**").permitAll()
                         .anyRequest().authenticated())
                 .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig ->
