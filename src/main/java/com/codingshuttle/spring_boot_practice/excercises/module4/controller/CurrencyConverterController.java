@@ -15,13 +15,13 @@ import java.math.BigDecimal;
 @RequiredArgsConstructor
 public class CurrencyConverterController {
 
-    private final CurrencyConverterService currencyConverterService;
+    /*private final CurrencyConverterService currencyConverterService;
 
     @GetMapping("/convertCurrency")
     public ResponseEntity<BigDecimal> convertCurrency(@RequestParam String fromCurrency,
                                                       @RequestParam String toCurrency,
                                                       @RequestParam Long units){
         return ResponseEntity.ok(currencyConverterService.getConvertedCurrency(fromCurrency, toCurrency, units));
-    }
+    }*/
 
 }

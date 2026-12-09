@@ -9,7 +9,7 @@ import org.springframework.web.client.RestClient;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-@Service
+//@Service
 public class CurrencyConverterServiceImpl implements CurrencyConverterService {
 
     private final RestClient restClient;

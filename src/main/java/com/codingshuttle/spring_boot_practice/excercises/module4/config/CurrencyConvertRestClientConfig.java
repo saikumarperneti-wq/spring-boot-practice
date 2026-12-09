@@ -8,7 +8,7 @@ import org.springframework.web.client.RestClient;
 import static org.springframework.http.HttpHeaders.CONTENT_TYPE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
-@Configuration
+//@Configuration
 public class CurrencyConvertRestClientConfig {
 
     @Value("${currency-converter-client.base.url}")

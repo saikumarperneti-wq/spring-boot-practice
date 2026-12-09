@@ -81,7 +81,8 @@ springdoc:
   api-docs:
     enabled: true
 
-
+jwt:
+  secret-key: cRTw4QCCfIUBUayw+C2rlpEHKYTnUKc3UIEBzFKpcuc=
 
 #  h2:
 #    console:

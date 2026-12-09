@@ -25,12 +25,12 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/posts").permitAll()
                         .requestMatchers("/posts/**").hasAnyRole("ADMIN")
-                        .anyRequest().authenticated())
-                .csrf(csrf -> csrf
+                        .anyRequest().authenticated());
+                /*.csrf(csrf -> csrf
                         .disable())
                 .sessionManagement(sessionManagementConfig -> sessionManagementConfig
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .formLogin(Customizer.withDefaults());
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))*//*
+                .formLogin(Customizer.withDefaults());*/
 
         return httpSecurity.build();
     }
