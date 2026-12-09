@@ -1,5 +1,6 @@
 package com.codingshuttle.spring_boot_practice.spring_security.config;
 
+import com.codingshuttle.spring_boot_practice.excercises.module5.filters.LoggingFilter;
 import com.codingshuttle.spring_boot_practice.spring_security.filters.JwtAuthFilter;
 import lombok.RequiredArgsConstructor;
 import net.bytebuddy.utility.nullability.MaybeNull;
@@ -26,6 +27,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class WebSecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
+    private final LoggingFilter loggingFilter;
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
@@ -37,7 +39,8 @@ public class WebSecurityConfig {
                 .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig ->
                         sessionManagementConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(loggingFilter, JwtAuthFilter.class);
         /*.formLogin(Customizer.withDefaults());*/
 
         return httpSecurity.build();

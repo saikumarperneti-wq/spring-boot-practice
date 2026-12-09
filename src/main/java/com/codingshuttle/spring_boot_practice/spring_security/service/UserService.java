@@ -31,7 +31,7 @@ public class UserService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByEmail(username).orElseThrow(
-                () -> new ResourceNotFoundException("User not found for email :"+ username)
+                () -> new BadCredentialsException("User not found for email :"+ username)
         );
     }
 
