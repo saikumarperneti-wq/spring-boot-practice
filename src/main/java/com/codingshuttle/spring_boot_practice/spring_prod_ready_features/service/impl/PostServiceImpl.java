@@ -5,9 +5,12 @@ import com.codingshuttle.spring_boot_practice.spring_prod_ready_features.dto.Pos
 import com.codingshuttle.spring_boot_practice.spring_prod_ready_features.entity.Post;
 import com.codingshuttle.spring_boot_practice.spring_prod_ready_features.repository.PostRepository;
 import com.codingshuttle.spring_boot_practice.spring_prod_ready_features.service.PostService;
+import com.codingshuttle.spring_boot_practice.spring_security.entity.User;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,7 +35,10 @@ public class PostServiceImpl implements PostService {
     @Override
     @Transactional
     public PostDTO createPost(PostDTO inputPost) {
-        return modelMapper.map(postRepository.save(modelMapper.map(inputPost, Post.class)), PostDTO.class);
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Post post = modelMapper.map(inputPost, Post.class);
+        post.setAuthor(user);
+        return modelMapper.map(postRepository.save(post), PostDTO.class);
     }
 
     @Override

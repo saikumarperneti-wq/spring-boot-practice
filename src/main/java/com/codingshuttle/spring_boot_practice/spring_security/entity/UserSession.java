@@ -2,6 +2,7 @@ package com.codingshuttle.spring_boot_practice.spring_security.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -24,5 +25,6 @@ public class UserSession {
     private LocalDateTime lastUsedAt;
 
     @ManyToOne
+    @JsonIgnore
     private User user;
 }

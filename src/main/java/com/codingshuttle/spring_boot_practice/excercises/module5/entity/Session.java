@@ -1,6 +1,7 @@
 package com.codingshuttle.spring_boot_practice.excercises.module5.entity;
 
 import com.codingshuttle.spring_boot_practice.spring_security.entity.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,6 +20,7 @@ public class Session {
     @OneToOne
     @JoinColumn(nullable = false)
     @ToString.Exclude
+    @JsonIgnore
     private User user;
 
     @Column(nullable = false, length = 2048)

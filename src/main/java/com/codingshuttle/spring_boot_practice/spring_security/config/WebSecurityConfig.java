@@ -14,6 +14,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -36,6 +37,7 @@ import static com.codingshuttle.spring_boot_practice.spring_security.enums.Role.
 @EnableWebSecurity
 @RequiredArgsConstructor
 @Slf4j
+@EnableMethodSecurity(securedEnabled = true)
 public class WebSecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
@@ -51,17 +53,7 @@ public class WebSecurityConfig {
         httpSecurity
                 .authorizeHttpRequests(authConfig -> authConfig
                         .requestMatchers(PUBLIC_ROUTES).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/posts/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/posts/**").hasAnyRole(
-                                ADMIN.name(), CREATOR.name())
-                        .requestMatchers(HttpMethod.GET, "/posts/**")
-                            .hasAnyAuthority(POST_VIEW.name(), USER_VIEW.name())
-                        .requestMatchers(HttpMethod.POST, "/posts/**")
-                            .hasAnyAuthority(POST_CREATE.name(), USER_CREATE.name())
-                        .requestMatchers(HttpMethod.PUT, "/posts/**")
-                            .hasAnyAuthority(POST_UPDATE.name(), USER_UPDATE.name())
-                        .requestMatchers(HttpMethod.DELETE, "/posts/**")
-                            .hasAnyAuthority(POST_DELETE.name(), USER_DELETE.name())
+                        .requestMatchers(HttpMethod.GET, "/posts/**").authenticated()
                         .anyRequest().authenticated())
                 .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig ->

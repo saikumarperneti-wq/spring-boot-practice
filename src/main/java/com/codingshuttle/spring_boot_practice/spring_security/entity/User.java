@@ -5,6 +5,7 @@ import com.codingshuttle.spring_boot_practice.spring_security.enums.Role;
 import com.codingshuttle.spring_boot_practice.spring_security.utils.PermissionsMapping;
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -32,6 +33,7 @@ public class User implements UserDetails {
     private String email;
 
     @Column(nullable = true)
+    @JsonIgnore
     private String password;
 
     private String name;
@@ -43,6 +45,7 @@ public class User implements UserDetails {
     private Set<Role> roles;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonIgnore
     private Session session;
 
     @Override
