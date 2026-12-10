@@ -2,6 +2,7 @@ package com.codingshuttle.spring_boot_practice.spring_security.entity;
 
 import com.codingshuttle.spring_boot_practice.excercises.module5.entity.Session;
 import com.codingshuttle.spring_boot_practice.spring_security.enums.Role;
+import com.codingshuttle.spring_boot_practice.spring_security.utils.PermissionsMapping;
 import jakarta.persistence.*;
 import lombok.*;
 import org.jspecify.annotations.Nullable;
@@ -10,6 +11,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -45,9 +47,18 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return roles.stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_"+role))
-                .collect(Collectors.toList());
+
+        Set<SimpleGrantedAuthority> authorities = new HashSet<>();
+
+        roles.forEach(
+                role -> {
+                    Set<SimpleGrantedAuthority> permissions = PermissionsMapping.getAuthoritiesForRole(role);
+                    authorities.addAll(permissions);
+                    authorities.add(new SimpleGrantedAuthority("ROLE_"+role.name()));
+                }
+        );
+
+        return authorities;
     }
 
     @Override

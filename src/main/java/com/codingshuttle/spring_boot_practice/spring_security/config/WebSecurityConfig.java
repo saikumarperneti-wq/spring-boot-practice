@@ -1,6 +1,7 @@
 package com.codingshuttle.spring_boot_practice.spring_security.config;
 
 import com.codingshuttle.spring_boot_practice.excercises.module5.filters.LoggingFilter;
+import com.codingshuttle.spring_boot_practice.spring_security.enums.Permission;
 import com.codingshuttle.spring_boot_practice.spring_security.enums.Role;
 import com.codingshuttle.spring_boot_practice.spring_security.filters.JwtAuthFilter;
 import com.codingshuttle.spring_boot_practice.spring_security.handler.OAuth2SuccessHandler;
@@ -28,8 +29,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.codingshuttle.spring_boot_practice.spring_security.enums.Role.ADMIN;
-import static com.codingshuttle.spring_boot_practice.spring_security.enums.Role.CREATOR;
+import static com.codingshuttle.spring_boot_practice.spring_security.enums.Permission.*;
+import static com.codingshuttle.spring_boot_practice.spring_security.enums.Role.*;
 
 @Configuration
 @EnableWebSecurity
@@ -53,6 +54,14 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/posts/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/posts/**").hasAnyRole(
                                 ADMIN.name(), CREATOR.name())
+                        .requestMatchers(HttpMethod.GET, "/posts/**")
+                            .hasAnyAuthority(POST_VIEW.name(), USER_VIEW.name())
+                        .requestMatchers(HttpMethod.POST, "/posts/**")
+                            .hasAnyAuthority(POST_CREATE.name(), USER_CREATE.name())
+                        .requestMatchers(HttpMethod.PUT, "/posts/**")
+                            .hasAnyAuthority(POST_UPDATE.name(), USER_UPDATE.name())
+                        .requestMatchers(HttpMethod.DELETE, "/posts/**")
+                            .hasAnyAuthority(POST_DELETE.name(), USER_DELETE.name())
                         .anyRequest().authenticated())
                 .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig ->
