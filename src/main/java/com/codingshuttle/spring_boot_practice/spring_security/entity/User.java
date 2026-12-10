@@ -30,6 +30,8 @@ public class User implements UserDetails {
 
     private String name;
 
+    private int sessionLimit;
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private Session session;
 

@@ -48,13 +48,23 @@ public class AuthController {
     @PostMapping("/refresh")
     public ResponseEntity<LoginResponseDTO> refreshToken(HttpServletRequest request){
 
-        String refreshToken = Arrays.stream(request.getCookies())
+        String refreshToken = fetchRefreshToken(request);
+        return  ResponseEntity.ok(authService.refreshToken(refreshToken));
+    }
+
+    @PostMapping("logout")
+    public ResponseEntity<String> logout(HttpServletRequest request){
+        String refreshToken = fetchRefreshToken(request);
+        return ResponseEntity.ok(authService.logout(refreshToken));
+    }
+
+    private String fetchRefreshToken(HttpServletRequest request){
+        return Arrays.stream(request.getCookies())
                 .filter(cookie -> "refreshToken".equals(cookie.getName()))
                 .findFirst()
                 .map(cookie -> cookie.getValue())
                 .orElseThrow(
                         () -> new AuthenticationServiceException("Refresh token not found inside the cookies")
                 );
-        return  ResponseEntity.ok(authService.refreshToken(refreshToken));
     }
 }

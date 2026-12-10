@@ -6,6 +6,7 @@ import com.codingshuttle.spring_boot_practice.excercises.module5.service.Session
 import com.codingshuttle.spring_boot_practice.spring_security.dto.LoginDTO;
 import com.codingshuttle.spring_boot_practice.spring_security.dto.LoginResponseDTO;
 import com.codingshuttle.spring_boot_practice.spring_security.entity.User;
+import com.codingshuttle.spring_boot_practice.spring_security.entity.UserSession;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -63,5 +64,9 @@ public class AuthService {
                 .refreshToken(refreshToken)
                 .userId(userid)
                 .build();
+    }
+
+    public String logout(String refreshToken) {
+        return userSessionService.deleteUserSession(refreshToken);
     }
 }
