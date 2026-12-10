@@ -6,6 +6,7 @@ import com.codingshuttle.spring_boot_practice.spring_security.dto.SignUpDTO;
 import com.codingshuttle.spring_boot_practice.spring_security.dto.UserDTO;
 import com.codingshuttle.spring_boot_practice.spring_security.service.AuthService;
 import com.codingshuttle.spring_boot_practice.spring_security.service.UserService;
+import com.codingshuttle.spring_boot_practice.spring_security.service.UserSessionService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,6 +27,7 @@ public class AuthController {
 
     private final UserService userService;
     private final AuthService authService;
+
 
     @PostMapping("/signup")
     public ResponseEntity<UserDTO> signUp(@RequestBody SignUpDTO signUpDTO){

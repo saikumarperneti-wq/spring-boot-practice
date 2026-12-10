@@ -22,6 +22,7 @@ public class AuthService {
     private final JwtService jwtService;
     private final SessionService sessionService;
     private final UserService userService;
+    private final UserSessionService userSessionService;
 
 
     @Transactional
@@ -34,6 +35,8 @@ public class AuthService {
         String accessToken = jwtService.generateAccessToken(user);
         String refreshToken = jwtService.generateRefreshToken(user);
 
+        userSessionService.generateUserSession(user, refreshToken);
+
         LoginResponseDTO loginResponseDTO = buildLoginResponseDTO(accessToken, refreshToken, user.getId());
 
         Session userSession = sessionService.createOrUpdateSessionForUser(user, accessToken);
@@ -45,6 +48,9 @@ public class AuthService {
     public LoginResponseDTO refreshToken(String refreshToken) {
 
         Long userId = jwtService.getIdFromToken(refreshToken);
+
+        userSessionService.validateRefreshToken(refreshToken);
+
         User user = userService.getUserById(userId);
 
         String accessToken = jwtService.generateAccessToken(user);
