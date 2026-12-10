@@ -21,6 +21,6 @@ public class Session {
     @ToString.Exclude
     private User user;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 2048)
     private String token;
 }

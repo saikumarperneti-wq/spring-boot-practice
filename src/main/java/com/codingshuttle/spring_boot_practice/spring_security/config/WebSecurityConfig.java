@@ -1,6 +1,7 @@
 package com.codingshuttle.spring_boot_practice.spring_security.config;
 
 import com.codingshuttle.spring_boot_practice.excercises.module5.filters.LoggingFilter;
+import com.codingshuttle.spring_boot_practice.spring_security.enums.Role;
 import com.codingshuttle.spring_boot_practice.spring_security.filters.JwtAuthFilter;
 import com.codingshuttle.spring_boot_practice.spring_security.handler.OAuth2SuccessHandler;
 import lombok.RequiredArgsConstructor;
@@ -8,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -23,6 +25,12 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.codingshuttle.spring_boot_practice.spring_security.enums.Role.ADMIN;
+import static com.codingshuttle.spring_boot_practice.spring_security.enums.Role.CREATOR;
+
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -32,13 +40,19 @@ public class WebSecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private final LoggingFilter loggingFilter;
     private final OAuth2SuccessHandler oAuth2SuccessHandler;
+    private final String[] PUBLIC_ROUTES = {
+            "/auth/**", "/user/**", "/home.html", "/error"
+    };
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
 
         httpSecurity
                 .authorizeHttpRequests(authConfig -> authConfig
-                        .requestMatchers("/posts", "/auth/**", "/user/**", "/home.html").permitAll()
+                        .requestMatchers(PUBLIC_ROUTES).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/posts/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/posts/**").hasAnyRole(
+                                ADMIN.name(), CREATOR.name())
                         .anyRequest().authenticated())
                 .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig ->
