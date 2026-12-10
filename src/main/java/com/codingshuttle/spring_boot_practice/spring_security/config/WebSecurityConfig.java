@@ -2,7 +2,9 @@ package com.codingshuttle.spring_boot_practice.spring_security.config;
 
 import com.codingshuttle.spring_boot_practice.excercises.module5.filters.LoggingFilter;
 import com.codingshuttle.spring_boot_practice.spring_security.filters.JwtAuthFilter;
+import com.codingshuttle.spring_boot_practice.spring_security.handler.OAuth2SuccessHandler;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,23 +26,34 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
+@Slf4j
 public class WebSecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
     private final LoggingFilter loggingFilter;
+    private final OAuth2SuccessHandler oAuth2SuccessHandler;
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
 
         httpSecurity
                 .authorizeHttpRequests(authConfig -> authConfig
-                        .requestMatchers("/posts", "/auth/**", "/user/**").permitAll()
+                        .requestMatchers("/posts", "/auth/**", "/user/**", "/home.html").permitAll()
                         .anyRequest().authenticated())
                 .csrf(csrfConfig -> csrfConfig.disable())
                 .sessionManagement(sessionManagementConfig ->
                         sessionManagementConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(loggingFilter, JwtAuthFilter.class);
+                .addFilterBefore(loggingFilter, JwtAuthFilter.class)
+                .oauth2Login(oauth2Config -> oauth2Config
+                        .failureHandler((request, response, exception) -> {
+
+                            log.error("OAuth2 Login Failed: ", exception);
+
+                            response.sendRedirect("/login?error=true");
+                        })
+                        .successHandler(oAuth2SuccessHandler)
+                );
         /*.formLogin(Customizer.withDefaults());*/
 
         return httpSecurity.build();

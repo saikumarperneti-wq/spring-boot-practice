@@ -64,4 +64,12 @@ public class UserService implements UserDetailsService {
         userRepository.delete(user);
         return "User has been deleted";
     }
+
+    public User getUserByEmail(String email) {
+        return userRepository.findByEmail(email).orElse(null);
+    }
+
+    public User createUser(User newUser) {
+        return userRepository.save(newUser);
+    }
 }
