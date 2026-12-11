@@ -2,10 +2,15 @@ spring:
   application:
     name: spring-boot-practice
 
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/test?useSSL=false
+#    username: root
+#    password: password
+
   datasource:
-    url: jdbc:mysql://localhost:3306/test?useSSL=false
+    url: jdbc:postgresql://postgres-spring.cf0ce484cys5.ap-southeast-2.rds.amazonaws.com:5432/postgres
     username: root
-    password: password
+    password: ${AWS_RDS_POSTGRES_PASSWORD}
 
   jpa:
     hibernate:
