@@ -23,6 +23,7 @@ import java.util.stream.Collectors;
 @Getter
 @Setter
 @Builder
+@Table(name = "app_user")
 public class User implements UserDetails {
 
     @Id
